@@ -325,6 +325,16 @@ const Q=[["Can you guarantee I get in?","No. Nobody honest can. I help you send 
 $('faqs').innerHTML=Q.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('');
 
 const msg=$('msg'),out=$('out');
+function fb(h){const ad=decodeURIComponent(h.slice(7).split('?')[0]),q=new URLSearchParams(h.split('?')[1]),su=q.get('subject'),bd=q.get('body'),E=encodeURIComponent;
+msg.className='';msg.textContent='Almost done. Pick how to send your request.';
+out.textContent='';out.classList.add('on');out.style.cssText='white-space:normal;color:#0b0b0c;display:grid;gap:10px';
+const B='display:block;text-align:center;padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid #0b0b0c;background:#fff;color:#0b0b0c;font-family:inherit;width:100%';
+const L=(t,u)=>{const a=document.createElement('a');a.textContent=t;a.href=u;a.target='_blank';a.rel='noopener';a.style.cssText=B;out.appendChild(a);return a};
+L('Send with Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+E(ad)+'&su='+E(su)+'&body='+E(bd)).style.cssText=B+';background:#0b0b0c;color:#fff';
+L('Send with Outlook','https://outlook.live.com/mail/0/deeplink/compose?to='+E(ad)+'&subject='+E(su)+'&body='+E(bd));
+L('Open my email app',h).target='_self';
+const c=document.createElement('button');c.type='button';c.textContent='Copy my request';c.style.cssText=B;c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(bd).then(()=>{c.textContent='Copied. Now email it to the address below.'})};out.appendChild(c);
+const pz=document.createElement('p');pz.style.cssText='font-size:14px;margin:4px 0 0;text-align:center;user-select:all';pz.textContent='Or email '+ad;out.appendChild(pz)}
 $('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();const bn=!v('nm'),be=!/^\S+@\S+\.\S+$/.test(v('em'));
 $('nm').setAttribute('aria-invalid',bn);$('em').setAttribute('aria-invalid',be);
 if(bn||be){msg.className='err';msg.textContent=bn?'Add your name.':'Add a valid email.';(bn?$('nm'):$('em')).focus();return}
@@ -332,7 +342,7 @@ const btn=$('f').querySelector('button');btn.disabled=true;msg.className='';msg.
 const ac=new AbortController();setTimeout(()=>ac.abort(),6000);
 fetch('https://formsubmit.co/ajax/petejeanh@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New call request from '+v('nm'),_template:'table',_replyto:v('em'),Name:v('nm'),Email:v('em'),'I am a':v('st'),Message:v('ms')||'(none)'})})
 .then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw 0;$('f').reset();msg.textContent='Sent. I will email you within a day to set up your call.'})
-.catch(()=>{msg.className='';msg.textContent='Your email app should open with your request ready. Just hit send. ';const a=document.createElement('a');a.href='mailto:petejeanh@gmail.com?subject='+encodeURIComponent('Free call request from '+v('nm'))+'&body='+encodeURIComponent('Name: '+v('nm')+'\nI am a: '+v('st')+'\n\n'+v('ms'));a.textContent='Tap here if it did not open.';a.style.color='inherit';a.style.textDecoration='underline';msg.appendChild(a);a.click()}).finally(()=>{btn.disabled=false})});
+.catch(()=>{msg.className='';msg.textContent='Your email app should open with your request ready. Just hit send. ';const a=document.createElement('a');a.href='mailto:petejeanh@gmail.com?subject='+encodeURIComponent('Free call request from '+v('nm'))+'&body='+encodeURIComponent('Name: '+v('nm')+'\nI am a: '+v('st')+'\n\n'+v('ms'));a.textContent='Tap here if it did not open.';a.style.color='inherit';a.style.textDecoration='underline';fb(a.href)}).finally(()=>{btn.disabled=false})});
 }
 </script>
 </body>
