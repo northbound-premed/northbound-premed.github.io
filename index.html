@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbound Premed Advising</title>
+<meta name="description" content="1-on-1 advising for Canadian high school and university students. Applications, activities and research positions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e11d2e'/%3E%3Cpath d='M10 22V10l12 12V10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident, short, built for students and parents
+   IDEA the cold email that gets a student into their first lab
+   PICTURE a live email draft typing itself in the hero
+   COLOUR pure white, ink, one bright maple red for actions and motion
+   TYPE Geist throughout, heavy and tight for headlines
+   LAYOUT headline left, email right; marquee band; short punchy sections */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0c;--mute:#5d6068;--line:#ececec;--soft:#f6f6f7;--red:#e11d2e;--redd:#b8121f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,80px);font-weight:800}
+h2{font-size:clamp(34px,4.4vw,56px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(22px,4vw)}
+section{padding:clamp(80px,10vw,136px) 0}
+.sub{color:var(--mute);font-size:19px;max-width:30em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font:600 16px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red)}
+.btn.red:hover{background:var(--redd)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark i{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:10px 0;transition:color .2s}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+.hero{padding:clamp(56px,8vw,104px) 0 clamp(64px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.16em;position:relative}
+.rot span{grid-area:1/1;justify-self:start;white-space:nowrap;padding-bottom:.06em;background:linear-gradient(var(--red),var(--red)) left bottom/100% .09em no-repeat;transform:translateY(130%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rot span.on{transform:none}
+.rot span.out{transform:translateY(-130%)}
+.rot span.reset{transition:none}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.mail{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(11,11,12,.25);overflow:hidden;transition:transform .4s}
+.mail:hover{transform:translateY(-4px)}
+.mail .bar{display:flex;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.mail .bar b{width:11px;height:11px;border-radius:50%;background:#dcdcdf}
+.mail dl{margin:0;padding:6px 22px;font-size:15px}
+.mail dl div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mail dt{color:var(--mute);width:4.2em;flex:none}
+.mail dd{margin:0;font-weight:500}
+.body{padding:18px 22px 24px;font-size:15px;line-height:1.65;min-height:12.5em;white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--red);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.mail .tag{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mail .tag span{color:var(--red);font-weight:600}
+@keyframes blink{50%{opacity:0}}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:#fff}
+.track{display:flex;gap:48px;width:max-content;animation:slide 38s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:48px;font-size:20px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;background:var(--red);border-radius:2px;transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.win{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:32px 28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s,box-shadow .35s,border-color .35s}
+.win::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(225,29,46,.07) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 6s ease-in-out infinite;animation-delay:calc(var(--i)*1.2s)}
+.win:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 28px 50px -30px rgba(11,11,12,.3)}
+.win b{position:relative;display:block;font-size:clamp(34px,3.6vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.win b::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--red);margin-top:18px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.win:hover b::after{width:72px}
+.win span{position:relative;color:var(--mute);font-size:15px}
+.win small{position:relative;display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:4px}
+.wins.go .win{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes sheen{0%,60%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:48px}
+.top p{color:var(--mute);max-width:26em}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:24px;padding:36px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(11,11,12,.25);border-color:#dedede}
+.card .k{font-size:14px;font-weight:600;color:var(--red);margin-bottom:10px}
+.card ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.card li{display:flex;gap:12px;align-items:baseline;font-size:18px;font-weight:500}
+.card li::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--ink);transform:translateY(-3px)}
+.dark{background:var(--ink);color:#fff;border-radius:32px;margin:0 max(12px,1.5vw);padding:clamp(64px,8vw,112px) 0}
+.dark .top p{color:#a7a9b0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:#2a2a2e}
+.steps::after{content:"";position:absolute;left:0;top:22px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.steps.go::after{transform:scaleX(1)}
+.steps li{position:relative;padding-top:56px;cursor:default}
+.steps li::before{content:"";position:absolute;top:13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid #3a3a3f;transition:all .3s}
+.steps.go li::before{border-color:var(--red);background:var(--red);transition-delay:calc(var(--i)*.28s)}
+.steps li:hover::before{transform:scale(1.35)}
+.steps b{display:block;font-size:17px;letter-spacing:-.01em}
+.steps small{display:block;color:#a7a9b0;font-size:14px;margin-top:4px}
+.chips{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.tabs{display:inline-flex;background:#1c1c20;border-radius:999px;padding:4px}
+.tab{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#a7a9b0;font:600 15px Geist,sans-serif;cursor:pointer;transition:all .25s}
+.tab[aria-selected=true]{background:#fff;color:var(--ink)}
+.cl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;grid-column:1/-1}
+.cl span{padding:12px 18px;border-radius:999px;background:#1c1c20;font-weight:500;font-size:15px;animation:pop .45s both;animation-delay:calc(var(--i)*50ms)}
+.cl span.r{background:var(--red)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.prog div{border:1px solid var(--line);border-radius:20px;padding:24px;transition:border-color .25s,transform .25s}
+.prog div:hover{border-color:var(--ink);transform:translateY(-3px)}
+.prog b{display:block;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.prog p{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:n}
+.how li{counter-increment:n;padding:32px;background:var(--soft);border-radius:24px}
+.how li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:28px}
+.how p{color:var(--mute);margin-top:6px}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.tier{border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;transition:transform .3s,box-shadow .3s}
+.tier:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(11,11,12,.25)}
+.tier.f{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier.f .w,.tier.f li{color:#c9cad0}
+.tier .w{color:var(--mute);font-size:14px;margin-top:4px}
+.amt{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.amt small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute);margin-left:6px}
+.tier.f .amt small{color:#a7a9b0}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;color:var(--mute);font-size:15px}
+.tier .btn{justify-content:center}
+.tier.f .btn{background:var(--red)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;font-weight:400;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 40px 24px 0;animation:pop .35s}
+.book{background:var(--red);color:#fff;border-radius:32px;margin:0 max(12px,1.5vw) max(12px,1.5vw);padding:clamp(56px,7vw,96px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:center}
+.book .sub{color:#ffe1e3}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Geist,sans-serif;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--red)}
+textarea{min-height:100px;resize:vertical}
+form .btn{justify-content:center}
+#msg{font-size:14px;min-height:1.4em}
+#msg.err{color:var(--red)}
+#out{display:none;background:var(--soft);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap}
+#out.on{display:block}
+footer{padding:36px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:980px){.links{display:none}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.steps::before,.steps::after{display:none}.price,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .wrap,.who,.faq,.book .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{font-size:16px}.win{padding:24px 20px;min-height:190px}.win b{font-size:min(30px,8.2vw)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.tier,.how li{padding:26px}.row{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:minmax(0,1fr)}.mark{font-size:16px}nav .wrap{gap:12px}.track span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.steps::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top"><i><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11V3l8 8V3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Northbound Premed</a>
+  <div class="links"><a href="#results">Results</a><a href="#who">Who I help</a><a href="#research">Research</a><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn red" href="#book">Book a call</a>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div>
+    <h1 class="in">Get into<br><span class="rot" id="rot" aria-live="off"><span class="on">McMaster</span><span>a research lab</span><span>your top pick</span><span>med school</span></span></h1>
+    <p class="sub in" style="--d:.12s">1-on-1 advising for Canadian high school and university students. Applications, activities and research.</p>
+    <div class="cta in" style="--d:.22s">
+      <a class="btn red" href="#book">Book a free call <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn ghost" href="#who">See how I help</a>
+    </div>
+  </div>
+  <div class="mail in" style="--d:.3s" aria-label="Example email to a professor">
+    <div class="bar"><b></b><b></b><b></b></div>
+    <dl>
+      <div><dt>To</dt><dd>Professor, Department of Physiology</dd></div>
+      <div><dt>Subject</dt><dd>Summer research in your lab</dd></div>
+    </dl>
+    <div class="body" id="type"></div>
+    <div class="tag">Example cold email we write together<span>Research</span></div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="results"><div class="wrap">
+  <div class="top"><h2>Where my students<br>have done research</h2><p>Real positions, landed by students I advised.</p></div>
+  <div class="wins" id="wins"></div>
+</div></section>
+
+<section id="who" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>Two stages.<br>One plan.</h2><p>No official premed degree exists in Canada. The right plan matters more.</p></div>
+  <div class="who">
+    <div class="card"><p class="k">High school</p><h3>Grade 10 to 12</h3>
+      <ul><li>Pick the right programs</li><li>Nail supplementals and profiles</li><li>Build activities with depth</li><li>Start research early</li></ul></div>
+    <div class="card"><p class="k">University</p><h3>Year 1 to 4</h3>
+      <ul><li>Land a lab position</li><li>Write emails professors answer</li><li>Win summer research awards</li><li>Build your med school profile</li></ul></div>
+  </div>
+</div></section>
+
+<section class="dark" id="research"><div class="wrap">
+  <div class="top"><h2>Research, step by step</h2><p>No connections needed. Just the next step and a good email.</p></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="chips">
+    <h3>Activities we plan</h3>
+    <div class="tabs" role="tablist" aria-label="Student level">
+      <button class="tab" role="tab" id="t-hs" aria-selected="true" aria-controls="cl">High school</button>
+      <button class="tab" role="tab" id="t-ug" aria-selected="false" aria-controls="cl" tabindex="-1">University</button>
+    </div>
+    <div class="cl" id="cl" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<section id="programs"><div class="wrap">
+  <div class="top"><h2>Programs I know well</h2><p>Each one asks for something different.</p></div>
+  <div class="prog" id="prog"></div>
+  <p class="note">Requirements change yearly. Always confirm on the school's site.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>How it works</h2></div>
+  <ol class="how">
+    <li><h3>Free call</h3><p>20 minutes. Your goals, my honest take.</p></li>
+    <li><h3>Your plan</h3><p>Schools or labs, deadlines, next steps.</p></li>
+    <li><h3>We do the work</h3><p>Essays, CVs, emails, interview practice.</p></li>
+  </ol>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2>Simple pricing</h2><p>Every option starts with a free call.</p></div>
+  <div class="price" id="price"></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2>Quick answers</h2>
+  <div id="faqs"></div>
+</div></section>
+</main>
+
+<section class="book" id="book"><div class="wrap">
+  <div><h2>Let's make your plan</h2><p class="sub">Free 20-minute call. Parents welcome.</p></div>
+  <form id="f" novalidate>
+    <div class="row">
+      <label for="nm">Name<input id="nm" autocomplete="name" required></label>
+      <label for="em">Email<input id="em" type="email" autocomplete="email" required></label>
+    </div>
+    <label for="st">I am a<select id="st"><option>High school student</option><option>Parent</option><option>University student</option></select></label>
+    <label for="ms">What do you need help with?<textarea id="ms" placeholder="Programs, research, deadlines"></textarea></label>
+    <button class="btn red" type="submit">Request my call</button>
+    <p id="msg" aria-live="polite"></p>
+    <div id="out"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Northbound Premed</span><span>Independent advising. Not affiliated with any university.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const words=[...$('rot').children];let wi=0;
+if(!still)setInterval(()=>{const a=words[wi];wi=(wi+1)%words.length;const b=words[wi];a.className='out';b.className='on';setTimeout(()=>{a.className='reset';void a.offsetWidth;a.className=''},700)},2400);
+
+const MAIL="Hi Professor,\n\nI'm a second-year life sciences student. Your paper on muscle recovery after injury got me hooked.\n\nCould I volunteer in your lab this summer? My CV is attached.\n\nThank you,\nAlex";
+const ty=$('type');
+if(still){ty.textContent=MAIL}else{let i=0;const c=document.createElement('i');c.className='caret';const t=document.createTextNode('');ty.append(t,c);setTimeout(function k(){t.data=MAIL.slice(0,++i);if(i<MAIL.length)setTimeout(k,MAIL[i-1]==='\n'?180:22)},900)}
+
+const M=["McMaster Health Sci","Western Med Sci","Queen's","uOttawa","UofT Life Sci","UBC Science","NSERC USRA","Shad","Science fairs","Lab volunteering"];
+$('track').innerHTML=M.concat(M).map(x=>'<span>'+x+'</span>').join('');
+
+const W=[["UHN","University Health Network","Toronto"],["Mayo","Mayo Clinic","Rochester"],["Harvard","Harvard Medical School","Boston"],["Yale","Yale School of Medicine","New Haven"]];
+const wins=$('wins');
+wins.innerHTML=W.map((w,i)=>'<div class="win" style="--i:'+i+'"><b>'+w[0]+'</b><div><small>'+w[1]+'</small><span>'+w[2]+'</span></div></div>').join('');
+if('IntersectionObserver' in window){const wo=new IntersectionObserver(e=>{if(e[0].isIntersecting){wins.classList.add('go');wo.disconnect()}},{threshold:.2});wo.observe(wins)}
+
+const ST=[["Get curious","Grade 9+"],["Own project","High school"],["Summer program","Grade 10 to 12"],["Lab volunteer","Year 1 to 2"],["Summer student","Year 2 to 3"],["Thesis or poster","Year 3 to 4"]];
+const steps=$('steps');
+steps.innerHTML=ST.map((s,i)=>'<li style="--i:'+i+'"><b>'+s[0]+'</b><small>'+s[1]+'</small></li>').join('');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){steps.classList.add('go');io.disconnect()}},{threshold:.4});io.observe(steps)}else steps.classList.add('go');
+
+const CH={hs:[["Science fair",1],["Shad",1],["Summer research program",1],["Hospital volunteering"],["Start a club"],["Science contests"],["Tutoring"]],
+ug:[["Lab volunteer",1],["NSERC USRA",1],["Honours thesis",1],["Clinical volunteering"],["Let's Talk Science"],["Journal club"],["Club leadership"]]};
+const tabs=[$('t-hs'),$('t-ug')];
+const show=k=>{$('cl').innerHTML=CH[k].map((c,i)=>'<span style="--i:'+i+'"'+(c[1]?' class="r"':'')+'>'+c[0]+'</span>').join('');tabs.forEach(t=>{const on=t.id==='t-'+k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.id.slice(2)));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[1-i];n.focus();show(n.id.slice(2))}})});
+show('hs');
+
+const P=[["McMaster Health Sci","Written supplementary application."],["Western Med Sci","Science first year, then med sci modules."],["Queen's","Health Sci or Life Sci. Two different routes."],["uOttawa Health Sci","Broad program, bilingual options."],["UofT Life Sci","Pick your specialty after first year."],["UBC Science","Personal profile with short answers."]];
+$('prog').innerHTML=P.map(p=>'<div><b>'+p[0]+'</b><p>'+p[1]+'</p></div>').join('');
+
+const T=[{n:"Single session",w:"Any student",a:"$75",u:"/ hour",l:["Any topic","Essay or CV review","Notes after"]},
+{n:"Applications",w:"Your whole Grade 12 application year",a:"$450",u:"one-time",f:1,l:["Program shortlist","Every supplemental","Two mock interviews"]},
+{n:"Research",w:"High school or university",a:"$100",u:"/ hour",l:["Lab or program list","CV and professor emails","Award applications"]}];
+$('price').innerHTML=T.map(t=>'<div class="tier'+(t.f?' f':'')+'"><div><h3>'+t.n+'</h3><p class="w">'+t.w+'</p></div><div class="amt">'+t.a+'<small>'+t.u+'</small></div><ul>'+t.l.map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn'+(t.f?'':' ghost')+'" href="#book">Start free</a></div>').join('');
+
+const Q=[["Can you guarantee I get in?","No. Nobody honest can. I help you send your strongest application."],["Do I need a health sci degree for med school?","No. Pick a program where you'll thrive and get great grades."],["Can high schoolers do research?","Yes. Science fairs, summer programs and teacher-led projects all count."],["Will you write my essays?","No. They stay your words. I help you find the story and sharpen it."],["Are sessions online?","Yes. Anywhere in Canada."]];
+$('faqs').innerHTML=Q.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('');
+
+const msg=$('msg'),out=$('out');
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();const bn=!v('nm'),be=!/^\S+@\S+\.\S+$/.test(v('em'));
+$('nm').setAttribute('aria-invalid',bn);$('em').setAttribute('aria-invalid',be);
+if(bn||be){msg.className='err';msg.textContent=bn?'Add your name.':'Add a valid email.';(bn?$('nm'):$('em')).focus();return}
+const t='Name: '+v('nm')+'\nEmail: '+v('em')+'\nI am a: '+v('st')+'\n\n'+v('ms');out.textContent=t;out.classList.add('on');msg.className='';msg.textContent='Ready. Copy this into an email to book.';
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{msg.textContent='Copied. Paste it into an email to book.'}).catch(()=>{})});
+}
+</script>
+</body>
+</html>
